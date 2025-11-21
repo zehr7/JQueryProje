@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animasyon Örneği</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+        #kutu {
+            width: 100px;
+            height: 100px;
+            background-color: coral;
+            margin-top: 20px;
+            position: relative;
+        }
+    </style>
+</head>
+<body>
+    <button id="animeBtn">Animasyon Başlat</button>
+
+    <div id="kutu"></div>
+
+    <script>
+        $("#animeBtn").click(function() {
+            $("#kutu")
+                .animate({ width: "200px", height: "200px"}, 600)
+                .animate({ width: "100px", height: "100px"}, 600);
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dinamik Veri Tablosu</title>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<style>
+    body {
+        font-family: 'Poppins', sans-serif;
+        background: #f0f2f5;
+        display: flex;
+        justify-content: center;
+        padding: 50px;
+    }
+
+    h2 {
+        text-align: center;
+        color: #333;
+        margin-bottom: 25px;
+    }
+
+    table {
+        width: 100%;
+        max-width: 800px;
+        border-collapse: collapse;
+        background: white;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    }
+
+    th, td {
+        padding: 12px 15px;
+        text-align: center;
+        border-bottom: 1px solid #f0f0f0;
+    }
+
+    th {
+        background: linear-gradient(135deg, #6a11cb, #2575fc);
+        color: white;
+        font-weight: 600;
+    }
+
+    tr:nth-child(even) {
+        background: #f8f8f8;
+    }
+
+    tr:hover {
+        background: #d9eaff;
+        transition: 0.3s;
+    }
+
+    button {
+        padding: 6px 12px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        color: white;
+        font-weight: bold;
+        transition: 0.2s;
+    }
+
+    .edit {
+        background: #ff9800;
+    }
+    .edit:hover {
+        background: #e68900;
+    }
+
+    .delete {
+        background: #f44336;
+    }
+    .delete:hover {
+        background: #d32f2f;
+    }
+
+    /* Form için stil */
+    #addForm {
+        margin-bottom: 20px;
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    #addForm input {
+        padding: 10px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        width: 150px;
+    }
+
+    #addForm button {
+        background: #4caf50;
+    }
+    #addForm button:hover {
+        background: #3e8e41;
+    }
+</style>
+</head>
+<body>
+
+<div>
+    <h2>Dinamik Veri Tablosu</h2>
+
+    <!-- Yeni kayıt formu -->
+    <form id="addForm">
+        <input type="text" id="name" placeholder="İsim" required>
+        <input type="text" id="email" placeholder="Email" required>
+        <input type="text" id="role" placeholder="Görev" required>
+        <button type="submit">Ekle</button>
+    </form>
+
+    <!-- Veri Tablosu -->
+    <table>
+        <thead>
+            <tr>
+                <th>İsim</th>
+                <th>Email</th>
+                <th>Görev</th>
+                <th>İşlemler</th>
+            </tr>
+        </thead>
+        <tbody id="dataBody">
+            <!-- Dinamik veri burada olacak -->
+        </tbody>
+    </table>
+</div>
+
+<script>
+$(document).ready(function() {
+    // Örnek başlangıç verisi
+    let data = [];
+
+    // Tabloyu yenileme fonksiyonu
+    function refreshTable() {
+        let tbody = $("#dataBody");
+        tbody.empty();
+
+        data.forEach((item, index) => {
+            let row = `<tr data-index="${index}">
+                        <td>${item.name}</td>
+                        <td>${item.email}</td>
+                        <td>${item.role}</td>
+                        <td>
+                            <button class="edit">Düzenle</button>
+                            <button class="delete">Sil</button>
+                        </td>
+                    </tr>`;
+            tbody.append(row);
+        });
+    }
+
+    refreshTable();
+
+    // Yeni veri ekleme
+    $("#addForm").submit(function(e) {
+        e.preventDefault();
+        let newItem = {
+            name: $("#name").val(),
+            email: $("#email").val(),
+            role: $("#role").val()
+        };
+        data.push(newItem);
+        refreshTable();
+        $(this)[0].reset();
+    });
+
+    // Silme işlemi
+    $(document).on("click", ".delete", function() {
+        let index = $(this).closest("tr").data("index");
+        data.splice(index, 1);
+        refreshTable();
+    });
+
+    // Düzenleme işlemi
+    $(document).on("click", ".edit", function() {
+        let index = $(this).closest("tr").data("index");
+        let item = data[index];
+
+        let newName = prompt("Yeni isim:", item.name);
+        if(newName !== null && newName.trim() !== "") item.name = newName;
+
+        let newEmail = prompt("Yeni email:", item.email);
+        if(newEmail !== null && newEmail.trim() !== "") item.email = newEmail;
+
+        let newRole = prompt("Yeni görev:", item.role);
+        if(newRole !== null && newRole.trim() !== "") item.role = newRole;
+
+        refreshTable();
+    });
+});
+</script>
+
+</body>
+</html>

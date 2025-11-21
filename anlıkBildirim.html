@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Şık jQuery Bildirim Sistemi</title>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<style>
+    body {
+        font-family: 'Poppins', sans-serif;
+        background: linear-gradient(135deg, #6a11cb, #2575fc);
+        height: 100vh;
+        margin: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: white;
+    }
+
+    /* Bildirim tasarımı */
+    #notification {
+        position: fixed;
+        top: 25px;
+        right: 25px;
+        min-width: 260px;
+        padding: 15px 20px;
+        border-radius: 14px;
+
+        background: rgba(255,255,255,0.15);
+        backdrop-filter: blur(12px);
+
+        color: white;
+        font-weight: 500;
+        display: none;
+
+        transform: translateX(120%);
+        opacity: 0;
+
+        box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        transition: all 0.4s ease;
+        z-index: 10000;
+    }
+
+    /* Bildirim ikonları */
+    .icon {
+        margin-right: 10px;
+        font-size: 18px;
+    }
+
+    /* Bildirim renk efektleri */
+    .success {
+        border-left: 6px solid #4ef58c;
+    }
+    .error {
+        border-left: 6px solid #ff4e4e;
+    }
+    .warning {
+        border-left: 6px solid #ffe066;
+    }
+
+    /* Test butonları */
+    button {
+        padding: 12px 20px;
+        border: none;
+        background: white;
+        color: #333;
+        border-radius: 10px;
+        cursor: pointer;
+        margin: 10px;
+        font-weight: bold;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        transform: scale(1.05);
+        background: #f1f1f1;
+    }
+</style>
+</head>
+<body>
+
+<div>
+    <button onclick="showNotification('Başarıyla kaydedildi!', 'success')">Başarı</button>
+    <button onclick="showNotification('Beklenmeyen bir hata oluştu!', 'error')">Hata</button>
+    <button onclick="showNotification('Dikkat! Bir işlem yapmalısın.', 'warning')">Uyarı</button>
+</div>
+
+<div id="notification"></div>
+
+<script>
+function showNotification(message, type = "success") {
+    let notify = $("#notification");
+
+    let icons = {
+        success: "✔",
+        error: "✖",
+        warning: "⚠"
+    };
+
+    notify
+        .removeClass()
+        .addClass(type)
+        .html(`<span class="icon">${icons[type]}</span> ${message}`);
+
+    notify.css({
+        display: "block",
+        opacity: "1",
+        transform: "translateX(0)"
+    });
+
+    setTimeout(() => {
+        notify.css({
+            opacity: "0",
+            transform: "translateX(120%)"
+        });
+
+        setTimeout(() => {
+            notify.hide();
+        }, 400);
+
+    }, 3500);
+}
+</script>
+
+</body>
+</html>
